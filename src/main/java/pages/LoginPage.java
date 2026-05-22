@@ -9,40 +9,13 @@ import utility.FileUtility;
 import java.io.IOException;
 
 public class LoginPage {
+    WebDriver driver;
 
-    //objective of pom class - LoginPage
-    //to store all required webelement
-    //to give access of those webelement
-    //business logic
-
-     //driver.findElement(By.name("username"))
-    //driver.findElement(By.name("password"))
-     //driver.findElement(By.xpath("//button[@type='submit']"))
-
-    @FindBy (name = "username")
-    private WebElement usernameTextBox;
-
-    @FindBy (name = "password")
-    private WebElement passwordTextBox ;
-
-    @FindBy (xpath = "//button[@type='submit']")
-    private WebElement loginBtn ;
 
     public LoginPage(WebDriver driver){
-        PageFactory.initElements(driver, this);
+        this.driver = driver;
     }
 
-    public WebElement getPasswordTextBox() {
-        return passwordTextBox;
-    }
-
-    public WebElement getUsernameTextBox() {
-        return usernameTextBox;
-    }
-
-    public WebElement getLoginBtn() {
-        return loginBtn;
-    }
 
     //login -- Business functionality
     public void loginToOrange() throws IOException {
@@ -50,9 +23,9 @@ public class LoginPage {
         String username = fileutility.getPropertyData("username");
         String password = fileutility.getPropertyData("password");
 
-        getUsernameTextBox().sendKeys(username);
-        getPasswordTextBox().sendKeys(password);
-        getLoginBtn().click();
+        driver.findElement(Locators.usernameTextBox).sendKeys(username);
+        driver.findElement(Locators.passwordTextBox).sendKeys(password);
+        driver.findElement(Locators.loginBtn).click();
 
     }
 

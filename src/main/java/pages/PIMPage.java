@@ -7,23 +7,14 @@ import org.openqa.selenium.support.PageFactory;
 
 public class PIMPage {
 
-    @FindBy(xpath = "//a[text()='Add Employee']")
-    private WebElement addEmployee;
-
-
+    WebDriver driver;
 
     public PIMPage(WebDriver driver){
-        PageFactory.initElements(driver, this);
-    }
-
-    public WebElement getAddEmployee() {
-        return addEmployee;
+        this.driver = driver;
     }
 
     public void clickAddEmployee(){
-        getAddEmployee().click();
+        driver.findElement(Locators.addEmployee).click();
     }
-
-
 
 }

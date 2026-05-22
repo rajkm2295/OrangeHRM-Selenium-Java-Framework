@@ -7,18 +7,14 @@ import org.openqa.selenium.support.PageFactory;
 
 public class Homepage {
 
-    @FindBy(xpath = "//span[text()='PIM']")
-    private WebElement PIM;
+    WebDriver driver;
 
     public Homepage(WebDriver driver){
-        PageFactory.initElements(driver, this);
+        this.driver = driver;
     }
 
-    public WebElement getPIM() {
-        return PIM;
-    }
 
     public void clickPIM(){
-        getPIM().click();
+        driver.findElement(Locators.PIM).click();
     }
 }
